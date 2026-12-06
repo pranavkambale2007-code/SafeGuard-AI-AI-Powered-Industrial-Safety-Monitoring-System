@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact SafeGuard-AI — Engineering &amp; EHS Inquiries</title>
+  <meta name="description" content="Get in touch with SafeGuard-AI engineering team for EHS pilot deployments, technical integration, and jobsite safety inquiries.">
+  <link rel="canonical" href="https://pranavkambale2007-code.github.io/SafeGuard-AI/contact.html">
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --forest-green: #12372A;
+      --emerald: #16A36A;
+      --lime-accent: #B7E36A;
+      --ivory: #F6F8F2;
+      --near-black: #101713;
+      --surface-card: #15221B;
+      --border-subtle: rgba(183, 227, 106, 0.2);
+    }
+    body {
+      background-color: var(--near-black);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      line-height: 1.68;
+    }
+    .contact-nav {
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(16, 23, 19, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .nav-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .contact-hero {
+      background: radial-gradient(circle at 50% 20%, rgba(22, 163, 106, 0.15) 0%, rgba(16, 23, 19, 1) 70%);
+      padding: 64px 24px 40px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .contact-hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.5px;
+    }
+    .contact-hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: rgba(246, 248, 242, 0.8);
+    }
+    .contact-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+    }
+    @media (max-width: 820px) {
+      .contact-wrapper { grid-template-columns: 1fr; gap: 36px; }
+      .contact-hero h1 { font-size: 2rem; }
+    }
+    .contact-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(16, 23, 19, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--lime-accent);
+      box-shadow: 0 0 0 3px rgba(183, 227, 106, 0.15);
+    }
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .btn-submit-contact {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .btn-submit-contact:hover {
+      background: #128255;
+    }
+    .contact-info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .info-card {
+      background: var(--surface-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .info-card h4 {
+      font-size: 1.1rem;
+      color: #FFFFFF;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-card p {
+      color: rgba(246, 248, 242, 0.75);
+      font-size: 0.92rem;
+      margin: 0;
+      line-height: 1.55;
+    }
+    .info-card a {
+      color: var(--lime-accent);
+      text-decoration: underline;
+    }
+    .form-alert {
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .form-alert.alert-success {
+      display: block;
+      background: rgba(22, 163, 106, 0.15);
+      border: 1px solid rgba(22, 163, 106, 0.4);
+      color: #B7E36A;
+    }
+    .site-footer-modern {
+      background: #0B100D;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(246, 248, 242, 0.6);
+    }
+    .site-footer-modern a {
+      color: var(--lime-accent);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    .site-footer-modern a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="contact-nav">
+    <a href="index.html" class="brand-link">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(183,227,106,0.15)"/>
+        <path d="M9 12l2 2 4-4" stroke="#B7E36A" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>SafeGuard-<span style="color:var(--lime-accent);">AI</span></span>
+    </a>
+    <div class="nav-actions-right">
+      <a href="index.html" style="color:var(--ivory); text-decoration:none; font-size:0.9rem; font-weight:500;">Home</a>
+      <a href="about.html" style="color:rgba(246,248,242,0.8); text-decoration:none; font-size:0.9rem;">About</a>
+      <a href="dashboard.html" style="color:rgba(246,248,242,0.8); text-decoration:none; font-size:0.9rem;">Dashboard</a>
+      <a href="login.html" style="color:var(--lime-accent); text-decoration:none; font-size:0.9rem; font-weight:600;">Sign In</a>
+    </div>
+  </header>
+
+  <div class="contact-hero">
+    <h1>Contact Engineering &amp; Operations</h1>
+    <p>Reach out to discuss site pilots, camera hardware integrations, or occupational safety compliance support.</p>
+  </div>
+
+  <main class="contact-wrapper">
+
+    <div class="contact-card">
+      <div id="contact-alert" class="form-alert" role="alert" aria-live="polite"></div>
+
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="contact-name">Full Name *</label>
+          <input type="text" id="contact-name" class="form-control" placeholder="e.g. Vikram Malhotra" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-email">Work Email Address *</label>
+          <input type="email" id="contact-email" class="form-control" placeholder="name@company.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-company">Company or General Contractor</label>
+          <input type="text" id="contact-company" class="form-control" placeholder="e.g. Pune Metro Construction JV">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-category">Inquiry Topic</label>
+          <select id="contact-category" class="form-control">
+            <option value="pilot">On-Site EHS Pilot Deployment</option>
+            <option value="tech">RTSP / Camera Hardware Integration</option>
+            <option value="privacy">Worker Privacy &amp; DPDP Compliance</option>
+            <option value="general">General Technical Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-message">Message or Requirements *</label>
+          <textarea id="contact-message" class="form-control" placeholder="Describe your jobsite scope, active cameras, or safety monitoring questions..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-contact" id="submit-btn">
+          <span>Send Inquiry to SafeGuard-AI</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="contact-info-panel">
+      <div class="info-card">
+        <h4>📧 Direct Inquiries</h4>
+        <p>
+          Engineering &amp; Support:<br>
+          <a href="mailto:support@safeguard-ai.local">support@safeguard-ai.local</a><br>
+          <a href="mailto:pranavkambale2007@gmail.com">pranavkambale2007@gmail.com</a>
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h4>🏭 Deployment Headquarters</h4>
+        <p>
+          SafeGuard-AI Industrial Systems<br>
+          Pune Technology Corridor, Maharashtra, India<br>
+          Operational Hours: 08:00 – 18:00 IST (Monday – Saturday)
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h4>🛡️ Emergency Incident Notice</h4>
+        <p>
+          SafeGuard-AI is an assistive supervisory system. For active on-site emergencies, immediately activate emergency stop systems, audible alarms, and call local municipal emergency services (112).
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer-modern">
+    <div>&copy; 2026 SafeGuard-AI Technologies Inc. All rights reserved.</div>
+    <div style="margin-top: 10px;">
+      <a href="index.html">Home</a> &bull;
+      <a href="privacy-policy.html">Privacy Policy</a> &bull;
+      <a href="terms.html">Terms and Conditions</a> &bull;
+      <a href="cookie-policy.html">Cookie Policy</a> &bull;
+      <a href="javascript:void(0)" onclick="if(window.SafeGuardConsent)window.SafeGuardConsent.openPreferences();">Cookie Preferences</a> &bull;
+      <a href="about.html">About</a>
+    </div>
+  </footer>
+
+  <script src="js/cookie-consent.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('contact-alert');
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const msg = document.getElementById('contact-message').value.trim();
+
+      if (!name || !email || !msg) {
+        alert('Please complete all required fields (Name, Work Email, Message).');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Transmitting inquiry...';
+
+      setTimeout(() => {
+        alertBox.className = 'form-alert alert-success';
+        alertBox.textContent = 'Thank you for reaching out. Your inquiry has been received by SafeGuard-AI engineering. We will respond within 24 business hours.';
+        btn.textContent = 'Inquiry Dispatched';
+        document.getElementById('contact-form').reset();
+      }, 700);
+    });
+  </script>
+</body>
+</html>

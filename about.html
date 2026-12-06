@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About SafeGuard-AI — Mission, Technology &amp; Industrial Safety</title>
+  <meta name="description" content="Discover the mission, deep-learning computer vision architecture, and safety engineering principles behind SafeGuard-AI. Every worker deserves to go home safe.">
+  <link rel="canonical" href="https://pranavkambale2007-code.github.io/SafeGuard-AI/about.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="About SafeGuard-AI — Mission &amp; Safety Intelligence">
+  <meta property="og:description" content="SafeGuard-AI combines YOLOv8 computer vision, edge inferencing, and worker safety tracking to eliminate preventable industrial injuries.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pranavkambale2007-code.github.io/SafeGuard-AI/about.html">
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --forest-green: #12372A;
+      --emerald: #16A36A;
+      --lime-accent: #B7E36A;
+      --ivory: #F6F8F2;
+      --near-black: #101713;
+      --surface-card: #15221B;
+      --border-subtle: rgba(183, 227, 106, 0.2);
+    }
+    body {
+      background-color: var(--near-black);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      line-height: 1.68;
+    }
+    .about-nav {
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(16, 23, 19, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .nav-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .about-hero {
+      background: radial-gradient(circle at 50% 20%, rgba(22, 163, 106, 0.2) 0%, rgba(16, 23, 19, 1) 70%);
+      padding: 80px 24px 60px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--lime-accent);
+      background: rgba(183, 227, 106, 0.1);
+      border: 1px solid rgba(183, 227, 106, 0.25);
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .about-hero h1 {
+      font-size: 2.85rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.5px;
+    }
+    .about-hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.15rem;
+      color: rgba(246, 248, 242, 0.85);
+      line-height: 1.6;
+    }
+    .about-content {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin: 40px 0;
+    }
+    @media (max-width: 768px) {
+      .grid-2col { grid-template-columns: 1fr; }
+      .about-hero h1 { font-size: 2.1rem; }
+    }
+    .card-modern {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 30px;
+    }
+    .card-modern h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 0;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-modern p {
+      color: rgba(246, 248, 242, 0.8);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 50px;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: rgba(246, 248, 242, 0.8);
+      margin-bottom: 28px;
+    }
+    .tech-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--lime-accent);
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .site-footer-modern {
+      background: #0B100D;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(246, 248, 242, 0.6);
+    }
+    .site-footer-modern a {
+      color: var(--lime-accent);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    .site-footer-modern a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="about-nav">
+    <a href="index.html" class="brand-link">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(183,227,106,0.15)"/>
+        <path d="M9 12l2 2 4-4" stroke="#B7E36A" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>SafeGuard-<span style="color:var(--lime-accent);">AI</span></span>
+    </a>
+    <div class="nav-actions-right">
+      <a href="index.html" style="color:var(--ivory); text-decoration:none; font-size:0.9rem; font-weight:500;">Home</a>
+      <a href="contact.html" style="color:rgba(246,248,242,0.8); text-decoration:none; font-size:0.9rem;">Contact</a>
+      <a href="dashboard.html" style="color:rgba(246,248,242,0.8); text-decoration:none; font-size:0.9rem;">Dashboard</a>
+      <a href="login.html" style="color:var(--lime-accent); text-decoration:none; font-size:0.9rem; font-weight:600;">Sign In</a>
+    </div>
+  </header>
+
+  <div class="about-hero">
+    <div class="hero-badge">OUR PURPOSE &bull; ZERO PREVENTABLE ACCIDENTS</div>
+    <h1>Every Worker Deserves to Go Home Safe</h1>
+    <p>
+      SafeGuard-AI was founded with a singular technical mission: to eliminate blind spots in high-hazard industrial work through real-time computer vision, intelligent multi-worker tracking, and respectful, privacy-conscious data engineering.
+    </p>
+  </div>
+
+  <main class="about-content">
+
+    <div class="grid-2col">
+      <div class="card-modern">
+        <h3>🚨 The Challenge We Solve</h3>
+        <p>
+          Heavy civil construction and industrial manufacturing remain among the most dangerous sectors globally. Traditional safety audits rely on sporadic walk-throughs by safety officers who can monitor only a small fraction of a multi-acre jobsite at any given moment. Minor oversights — a forgotten hard hat on an elevated deck or an unnoticed intrusion into a crane swing radius — can lead to catastrophic, irreversible injuries.
+        </p>
+      </div>
+      <div class="card-modern">
+        <h3>🛡️ The SafeGuard-AI Solution</h3>
+        <p>
+          SafeGuard-AI transforms ordinary optical CCTV cameras into an active, 24/7 digital safety net. By running high-efficiency deep learning models directly on edge inferencing appliances, the platform continuously verifies PPE compliance, identifies worker proximity to operating heavy equipment, and issues instant audible and visual warnings before near-misses become fatalities.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Core Engineering Architecture</h2>
+    <p class="section-desc">
+      Engineered for extreme reliability in dusty, dynamic outdoor construction environments without overwhelming safety teams with false alarms.
+    </p>
+
+    <div class="grid-2col">
+      <div class="card-modern">
+        <h3>🧠 Deep Learning Computer Vision</h3>
+        <p>
+          Utilizing custom-trained YOLOv8 neural network architectures optimized for personal protective equipment. The model concurrently identifies human silhouettes, safety helmets (hard hats), high-visibility reflective vests, fall arrest harnesses, and heavy construction machinery (tower cranes, excavators, forklifts).
+        </p>
+        <div class="tech-pill-list">
+          <span class="tech-pill">YOLOv8</span>
+          <span class="tech-pill">PyTorch</span>
+          <span class="tech-pill">OpenCV</span>
+          <span class="tech-pill">ONNX Runtime</span>
+        </div>
+      </div>
+
+      <div class="card-modern">
+        <h3>⏱️ Cooldown &amp; False-Positive Suppression</h3>
+        <p>
+          To prevent alert fatigue, SafeGuard-AI implements temporal verification. A violation must persist for 3.0 continuous seconds before triggering an alert, eliminating spurious warnings from brief head movements. Once logged, worker-specific cooldown suppression prevents duplicate notifications for 10,000ms.
+        </p>
+        <div class="tech-pill-list">
+          <span class="tech-pill">Temporal Filtering</span>
+          <span class="tech-pill">IoU Tracking</span>
+          <span class="tech-pill">10s Cooldown</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-modern" style="margin-top: 30px;">
+      <h3>🔒 Worker Privacy &amp; Ethical AI Commitment</h3>
+      <p style="margin-bottom: 14px;">
+        Industrial monitoring must protect workers, not surveil them. SafeGuard-AI is designed in strict alignment with India's <strong>Digital Personal Data Protection Act, 2023</strong> and international privacy standards:
+      </p>
+      <ul style="margin: 0; padding-left: 20px; color: rgba(246,248,242,0.8); font-size: 0.95rem;">
+        <li><strong>No Continuous Video Storage:</strong> Video streams exhibiting full safety compliance are discarded from memory immediately.</li>
+        <li><strong>Mathematical Embeddings:</strong> Facial recognition converts badge photos into irreversible 128-dimensional vectors. Raw photos are not stored in cloud databases.</li>
+        <li><strong>Transparent Oversight:</strong> On-site signage informs workers of AI safety zones, and workers retain statutory rights to verify and correct their roster records.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Transparent Capabilities &amp; Real Boundaries</h2>
+    <p class="section-desc">
+      We believe in absolute technical honesty with safety professionals. Here is what SafeGuard-AI does and does not do today:
+    </p>
+
+    <div class="grid-2col">
+      <div class="card-modern" style="border-left: 4px solid var(--emerald);">
+        <h3 style="color: var(--lime-accent);">✅ Fully Implemented Capabilities</h3>
+        <p>
+          &bull; Real-time helmet &amp; reflective vest detection via camera stream.<br>
+          &bull; Multi-worker ID recognition with temporal bounding box tracking.<br>
+          &bull; Incident audit ledger with violation severity classification.<br>
+          &bull; Cooldown suppression engine mitigating alert fatigue.<br>
+          &bull; 3D construction site digital twin simulation visualization.
+        </p>
+      </div>
+
+      <div class="card-modern" style="border-left: 4px solid #F59E0B;">
+        <h3 style="color: #FBBF24;">⚠️ Current Operational Boundaries</h3>
+        <p>
+          &bull; Optical limitations: extreme dust storms or zero-lux night environments require infrared or auxiliary illumination.<br>
+          &bull; Assistive only: SafeGuard-AI is a supervisory tool; it does not replace qualified OSHA/EHS human safety officers.<br>
+          &bull; Requires edge compute (GPU or modern multi-core CPU) for multi-stream 30fps throughput.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 60px; padding: 40px; background: var(--surface-card); border-radius: 16px; border: 1px solid var(--border-subtle);">
+      <h2 style="margin-top: 0; font-size: 2rem; color: #FFFFFF;">Ready to Elevate Jobsite Safety?</h2>
+      <p style="max-width: 580px; margin: 12px auto 24px; color: rgba(246,248,242,0.8);">
+        Explore our live enterprise dashboard or speak directly with our EHS integration engineers.
+      </p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="signup.html" style="background: var(--emerald); color: #FFFFFF; padding: 12px 24px; border-radius: 8px; font-weight: 600; text-decoration: none;">Get Started</a>
+        <a href="contact.html" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #FFFFFF; padding: 12px 24px; border-radius: 8px; font-weight: 600; text-decoration: none;">Contact Engineering</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer-modern">
+    <div>&copy; 2026 SafeGuard-AI Technologies Inc. All rights reserved.</div>
+    <div style="margin-top: 10px;">
+      <a href="index.html">Home</a> &bull;
+      <a href="privacy-policy.html">Privacy Policy</a> &bull;
+      <a href="terms.html">Terms and Conditions</a> &bull;
+      <a href="cookie-policy.html">Cookie Policy</a> &bull;
+      <a href="javascript:void(0)" onclick="if(window.SafeGuardConsent)window.SafeGuardConsent.openPreferences();">Cookie Preferences</a> &bull;
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="js/cookie-consent.js"></script>
+</body>
+</html>

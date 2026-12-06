@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms and Conditions — SafeGuard-AI | Industrial Safety Platform</title>
+  <meta name="description" content="SafeGuard-AI Terms and Conditions. Safety disclaimers, supervisory decision-support limitations, enterprise acceptable use, and liability framework.">
+  <link rel="canonical" href="https://pranavkambale2007-code.github.io/SafeGuard-AI/terms.html">
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --forest-green: #12372A;
+      --emerald: #16A36A;
+      --lime-accent: #B7E36A;
+      --ivory: #F6F8F2;
+      --near-black: #101713;
+      --surface-card: #15221B;
+      --border-subtle: rgba(183, 227, 106, 0.2);
+    }
+    body {
+      background-color: var(--near-black);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      line-height: 1.68;
+    }
+    .legal-nav {
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(16, 23, 19, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .nav-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .legal-hero {
+      background: linear-gradient(180deg, #12372A 0%, #101713 100%);
+      padding: 64px 24px 40px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .legal-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.5px;
+    }
+    .legal-hero p {
+      max-width: 720px;
+      margin: 0 auto 16px;
+      font-size: 1.05rem;
+      color: rgba(246, 248, 242, 0.8);
+    }
+    .meta-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--lime-accent);
+      background: rgba(183, 227, 106, 0.1);
+      border: 1px solid rgba(183, 227, 106, 0.25);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .legal-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 50px 24px 80px;
+    }
+    .legal-toc {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+    }
+    .legal-toc h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+    .legal-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      columns: 2;
+      column-gap: 30px;
+    }
+    @media (max-width: 680px) {
+      .legal-toc ol { columns: 1; }
+    }
+    .legal-toc li {
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .legal-toc a {
+      color: rgba(246, 248, 242, 0.85);
+      text-decoration: none;
+    }
+    .legal-toc a:hover {
+      color: var(--lime-accent);
+      text-decoration: underline;
+    }
+    .legal-section {
+      margin-bottom: 44px;
+      scroll-margin-top: 90px;
+    }
+    .legal-section h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 8px;
+      margin-top: 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .legal-section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--lime-accent);
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+    .legal-section p, .legal-section li {
+      color: rgba(246, 248, 242, 0.85);
+      font-size: 0.96rem;
+    }
+    .legal-section ul, .legal-section ol {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+    .legal-section li {
+      margin-bottom: 8px;
+    }
+    .disclaimer-alert-box {
+      background: rgba(239, 68, 68, 0.12);
+      border-left: 4px solid #EF4444;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-left-width: 6px;
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+      color: #FEE2E2;
+    }
+    .disclaimer-alert-box strong {
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .site-footer-modern {
+      background: #0B100D;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(246, 248, 242, 0.6);
+    }
+    .site-footer-modern a {
+      color: var(--lime-accent);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    .site-footer-modern a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="legal-nav">
+    <a href="index.html" class="brand-link">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(183,227,106,0.15)"/>
+        <path d="M9 12l2 2 4-4" stroke="#B7E36A" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>SafeGuard-<span style="color:var(--lime-accent);">AI</span></span>
+    </a>
+    <div class="nav-actions-right">
+      <a href="index.html" style="color:var(--ivory); text-decoration:none; font-size:0.9rem; font-weight:500;">Home</a>
+      <a href="privacy-policy.html" style="color:rgba(246,248,242,0.7); text-decoration:none; font-size:0.9rem;">Privacy</a>
+      <a href="cookie-policy.html" style="color:rgba(246,248,242,0.7); text-decoration:none; font-size:0.9rem;">Cookies</a>
+      <a href="login.html" style="color:var(--lime-accent); text-decoration:none; font-size:0.9rem; font-weight:600;">Sign In</a>
+    </div>
+  </header>
+
+  <div class="legal-hero">
+    <h1>Terms and Conditions of Service</h1>
+    <p>Legally binding agreement governing the deployment, licensing, and operational use of the SafeGuard-AI computer-vision safety platform.</p>
+    <div class="meta-tag">Effective Date: October 29, 2026 &bull; Version 2.2</div>
+  </div>
+
+  <main class="legal-container">
+
+    <div class="legal-toc">
+      <h3>Table of Contents</h3>
+      <ol>
+        <li><a href="#section-1">1. Acceptance of Terms</a></li>
+        <li><a href="#section-2">2. Description of the Platform</a></li>
+        <li><a href="#section-3">3. CRITICAL SAFETY DISCLAIMER</a></li>
+        <li><a href="#section-4">4. Eligibility &amp; Account Responsibilities</a></li>
+        <li><a href="#section-5">5. Account Security &amp; Access Control</a></li>
+        <li><a href="#section-6">6. Acceptable Use Policy</a></li>
+        <li><a href="#section-7">7. Prohibited Activities</a></li>
+        <li><a href="#section-8">8. Intellectual Property &amp; License Grants</a></li>
+        <li><a href="#section-9">9. Customer Video Feeds &amp; Telemetry License</a></li>
+        <li><a href="#section-10">10. Third-Party Integrations &amp; Hardware</a></li>
+        <li><a href="#section-11">11. Service Availability, Latency &amp; Maintenance</a></li>
+        <li><a href="#section-12">12. AI Probabilistic Output Limitations</a></li>
+        <li><a href="#section-13">13. Suspension &amp; Account Termination</a></li>
+        <li><a href="#section-14">14. Disclaimer of Warranties</a></li>
+        <li><a href="#section-15">15. Limitation of Liability</a></li>
+        <li><a href="#section-16">16. Amendments to Terms</a></li>
+        <li><a href="#section-17">17. Governing Law, Jurisdiction &amp; Disputes</a></li>
+      </ol>
+    </div>
+
+    <!-- Section 1 -->
+    <section class="legal-section" id="section-1">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        These Terms and Conditions of Service ("Terms") constitute a legally binding agreement between you ("Customer", "Organization", or "You") and SafeGuard-AI Technologies ("SafeGuard-AI", "we", "us", or "our"). By accessing, subscribing to, or integrating the SafeGuard-AI platform, dashboard, camera detection modules, or API endpoints, you acknowledge that you have read, understood, and agree to be bound by all provisions of these Terms and our associated Privacy Policy.
+      </p>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="legal-section" id="section-2">
+      <h2>2. Description of the Platform</h2>
+      <p>
+        SafeGuard-AI provides an artificial intelligence-assisted industrial safety monitoring suite. The software analyzes digital video streams from construction sites and manufacturing facilities using deep learning neural networks (including YOLOv8 object detection) to detect indicators of personal protective equipment (PPE) non-compliance (such as missing safety helmets or high-visibility vests), restricted perimeter intrusions, and crane/heavy machinery proximity hazards.
+      </p>
+    </section>
+
+    <!-- Section 3 - CRITICAL -->
+    <section class="legal-section" id="section-3">
+      <h2>3. CRITICAL SAFETY DISCLAIMER &amp; SUPERVISORY LIMITATION</h2>
+      
+      <div class="disclaimer-alert-box">
+        <strong>⚠️ MANDATORY SAFETY NOTICE: DECISION-SUPPORT TOOL ONLY</strong>
+        <p style="margin: 0; line-height: 1.55;">
+          SafeGuard-AI IS AN ASSISTIVE, DECISION-SUPPORT SOFTWARE TOOL DESIGNED TO COMPLEMENT EXISTING SITE SAFETY PROTOCOLS. IT IS NOT A SUBSTITUTE FOR LICENSED SAFETY MANAGERS, OSHA 1926 OR ISO 45001 CERTIFIED SAFETY AUDITORS, PHYSICAL MACHINE GUARDS, RIGID PERIMETER BARRIERS, EMERGENCY SHUT-OFF INTERLOCKS, OR MANDATORY EMPLOYEE TRAINING.
+        </p>
+      </div>
+
+      <p>
+        By deploying SafeGuard-AI, the Customer explicitly acknowledges and covenants that:
+      </p>
+      <ul>
+        <li><strong>No Guarantee of Hazard Prevention:</strong> SafeGuard-AI does NOT guarantee that all safety violations will be identified, that alerts will be generated instantaneously, or that workplace injuries, fatalities, or property damage will be prevented.</li>
+        <li><strong>Probabilistic Nature of Deep Learning:</strong> Computer vision models operate on mathematical probabilities. Detections may experience false positives (reporting an infraction where none exists), false negatives (failing to recognize a non-compliant worker), delayed notifications, or misidentifications caused by occlusions, dust storms, intense lens glare, adverse weather, or rapid worker movements.</li>
+        <li><strong>Customer Retains Sole Jobsite Responsibility:</strong> The Customer and its designated on-site safety directors maintain 100% legal, operational, and fiduciary responsibility for worker health, life safety, statutory regulatory compliance, and immediate hazard remediation.</li>
+      </ul>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="legal-section" id="section-4">
+      <h2>4. Eligibility &amp; Account Responsibilities</h2>
+      <p>
+        Access to SafeGuard-AI is restricted to authorized commercial entities, industrial contractors, safety consultancies, and adult representatives possessing full corporate authority to bind their respective organizations. Users must provide accurate, verifiable corporate email credentials during registration.
+      </p>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="legal-section" id="section-5">
+      <h2>5. Account Security &amp; Access Control</h2>
+      <p>
+        Customers are solely responsible for safeguarding authentication credentials, API keys, and session tokens. You must immediately notify SafeGuard-AI of any unauthorized credential access or security compromise. SafeGuard-AI shall not be liable for losses resulting from credential mismanagement by Customer personnel.
+      </p>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="legal-section" id="section-6">
+      <h2>6. Acceptable Use Policy</h2>
+      <p>
+        SafeGuard-AI may only be utilized for legitimate workplace safety monitoring, occupational risk auditing, EHS compliance reporting, and worker injury mitigation within declared facility perimeters. Customers must post prominent jobsite notices informing workers that optical AI safety monitoring is active.
+      </p>
+    </section>
+
+    <!-- Section 7 -->
+    <section class="legal-section" id="section-7">
+      <h2>7. Prohibited Activities</h2>
+      <p>
+        Customers and authorized operators shall NOT:
+      </p>
+      <ul>
+        <li>Deploy SafeGuard-AI for unlawful surveillance, employee harassment, discriminatory labor profiling, or monitoring areas where workers possess a reasonable expectation of privacy (e.g., restrooms, break areas, changing quarters).</li>
+        <li>Reverse-engineer, decompile, disassemble, or extract proprietary model weights or source code from SafeGuard-AI detection runtimes.</li>
+        <li>Attempt to circumvent API rate limits, disable cooldown suppression logic, or tamper with digital audit logs.</li>
+        <li>Resell, sublicense, or operate SafeGuard-AI as an uncertified public safety bureau without prior express written licensing.</li>
+      </ul>
+    </section>
+
+    <!-- Section 8 -->
+    <section class="legal-section" id="section-8">
+      <h2>8. Intellectual Property &amp; License Grants</h2>
+      <p>
+        SafeGuard-AI Technologies retains all right, title, and interest in and to the SafeGuard-AI software, 3D construction twin simulation models, user interfaces, deep neural network architectures, and documentation. Subject to compliance with these Terms, Customer is granted a non-exclusive, non-transferable, revocable license to utilize the platform within declared operational facilities.
+      </p>
+    </section>
+
+    <!-- Section 9 -->
+    <section class="legal-section" id="section-9">
+      <h2>9. Customer Video Feeds &amp; Telemetry License</h2>
+      <p>
+        Customer retains full ownership of optical camera video feeds and worker registry records. Customer grants SafeGuard-AI a limited, royalty-free license to process said feeds strictly to execute real-time model inferencing, generate incident alerts, and deliver analytical reports as stipulated in the Privacy Policy.
+      </p>
+    </section>
+
+    <!-- Section 10 -->
+    <section class="legal-section" id="section-10">
+      <h2>10. Third-Party Integrations &amp; Hardware</h2>
+      <p>
+        SafeGuard-AI integrates with third-party camera hardware, RTSP streamers, network switches, and cloud database providers (such as Supabase). SafeGuard-AI does not manufacture cameras or physical sensors and disclaims all liability for hardware malfunctions, power outages, local network disconnects, or upstream optical stream failures.
+      </p>
+    </section>
+
+    <!-- Section 11 -->
+    <section class="legal-section" id="section-11">
+      <h2>11. Service Availability, Latency &amp; Maintenance</h2>
+      <p>
+        While SafeGuard-AI strives for high platform availability, the service is provided on an "as available" basis. Frame inferencing latency may fluctuate based on GPU compute capacity, edge network bandwidth, and model resolution. Scheduled maintenance will be posted in advance whenever feasible.
+      </p>
+    </section>
+
+    <!-- Section 12 -->
+    <section class="legal-section" id="section-12">
+      <h2>12. AI Probabilistic Output Limitations</h2>
+      <p>
+        The outputs, bounding boxes, and alert classifications delivered by SafeGuard-AI are statistical inferences. They do not constitute formal legal proof, judicial evidence of negligence, or definitive certifications of workplace compliance. All disciplinary or corrective safety actions should be verified through direct human inspection.
+      </p>
+    </section>
+
+    <!-- Section 13 -->
+    <section class="legal-section" id="section-13">
+      <h2>13. Suspension &amp; Account Termination</h2>
+      <p>
+        SafeGuard-AI reserves the right to suspend or terminate account access if a Customer violates the Acceptable Use Policy, fails to maintain adequate jobsite privacy notices, or engages in activities that imperil platform security or system stability.
+      </p>
+    </section>
+
+    <!-- Section 14 -->
+    <section class="legal-section" id="section-14">
+      <h2>14. Disclaimer of Warranties</h2>
+      <p>
+        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SAFEGUARD-AI PLATFORM IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR SAFETY OBJECTIVE, NON-INFRINGEMENT, OR UNINTERRUPTED ERROR-FREE INFERENCE.
+      </p>
+    </section>
+
+    <!-- Section 15 -->
+    <section class="legal-section" id="section-15">
+      <h2>15. Limitation of Liability</h2>
+      <p>
+        IN NO EVENT SHALL SAFEGUARD-AI TECHNOLOGIES, ITS DIRECTORS, EMPLOYEES, OR LICENSORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL, OR PUNITIVE DAMAGES, OR FOR LOSS OF PROFITS, DATA, USE, GOODWILL, OR WORKPLACE INJURY, REGULATORY PENALTIES, OR DEATH ARISING OUT OF OR IN CONNECTION WITH THE USE OR INABILITY TO USE THE PLATFORM.
+      </p>
+      <p>
+        SAFEGUARD-AI'S AGGREGATE LIABILITY UNDER THESE TERMS SHALL NOT EXCEED THE TOTAL FEES ACTUALLY PAID BY CUSTOMER TO SAFEGUARD-AI FOR THE SPECIFIC SERVICE GIVING RISE TO THE CLAIM IN THE TWELVE (12) MONTHS PRECEDING THE EVENT.
+      </p>
+    </section>
+
+    <!-- Section 16 -->
+    <section class="legal-section" id="section-16">
+      <h2>16. Amendments to Terms</h2>
+      <p>
+        We may update these Terms periodically to address functional evolutions or legal developments. Continued use of SafeGuard-AI following posted modifications constitutes affirmative acceptance of the revised Terms.
+      </p>
+    </section>
+
+    <!-- Section 17 -->
+    <section class="legal-section" id="section-17">
+      <h2>17. Governing Law, Jurisdiction &amp; Disputes</h2>
+      <p>
+        These Terms shall be governed by and construed in accordance with the laws of India, without regard to conflict of law principles. Any dispute or claim arising out of these Terms shall be subject to the exclusive jurisdiction of the competent courts in Pune, Maharashtra, India.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer-modern">
+    <div>&copy; 2026 SafeGuard-AI Technologies Inc. All rights reserved.</div>
+    <div style="margin-top: 10px;">
+      <a href="index.html">Home</a> &bull;
+      <a href="privacy-policy.html">Privacy Policy</a> &bull;
+      <a href="cookie-policy.html">Cookie Policy</a> &bull;
+      <a href="javascript:void(0)" onclick="if(window.SafeGuardConsent)window.SafeGuardConsent.openPreferences();">Cookie Preferences</a> &bull;
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="js/cookie-consent.js"></script>
+</body>
+</html>

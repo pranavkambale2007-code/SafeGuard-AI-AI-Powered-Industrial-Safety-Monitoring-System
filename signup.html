@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Enterprise Account — SafeGuard-AI</title>
+  <meta name="description" content="Register your industrial site or EHS organization for SafeGuard-AI. AI-assisted PPE compliance tracking, worker safety monitoring, and hazard mitigation.">
+  <link rel="canonical" href="https://pranavkambale2007-code.github.io/SafeGuard-AI/signup.html">
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --forest-green: #12372A;
+      --emerald: #16A36A;
+      --emerald-dark: #128255;
+      --lime-accent: #B7E36A;
+      --ivory: #F6F8F2;
+      --near-black: #101713;
+      --surface-card: #15221B;
+      --border-subtle: rgba(183, 227, 106, 0.2);
+    }
+    body {
+      background-color: var(--near-black);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-nav {
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .auth-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(22, 163, 106, 0.08);
+    }
+    .auth-header {
+      margin-bottom: 24px;
+    }
+    .auth-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 0 0 8px 0;
+    }
+    .auth-header p {
+      color: rgba(246, 248, 242, 0.7);
+      font-size: 0.92rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+    .input-wrapper {
+      position: relative;
+    }
+    .form-control {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(16, 23, 19, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--lime-accent);
+      box-shadow: 0 0 0 3px rgba(183, 227, 106, 0.15);
+    }
+    .toggle-pass-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: rgba(246, 248, 242, 0.6);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 4px;
+    }
+    .toggle-pass-btn:hover {
+      color: var(--lime-accent);
+    }
+    .checkbox-group {
+      margin-top: 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: rgba(246, 248, 242, 0.85);
+    }
+    .checkbox-label input {
+      margin-top: 3px;
+      cursor: pointer;
+    }
+    .auth-link {
+      color: var(--lime-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+    .auth-link:hover {
+      color: #FFFFFF;
+    }
+    .btn-auth-submit {
+      width: 100%;
+      background: var(--emerald);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-auth-submit:hover {
+      background: var(--emerald-dark);
+    }
+    .btn-auth-submit:active {
+      transform: scale(0.99);
+    }
+    .auth-alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .auth-alert.alert-error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+    }
+    .auth-alert.alert-success {
+      display: block;
+      background: rgba(22, 163, 106, 0.15);
+      border: 1px solid rgba(22, 163, 106, 0.4);
+      color: #B7E36A;
+    }
+    .password-hint {
+      font-size: 0.78rem;
+      color: rgba(246, 248, 242, 0.6);
+      margin-top: 4px;
+    }
+    .auth-footer-prompt {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(246, 248, 242, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="auth-nav">
+    <a href="index.html" class="auth-brand">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(183,227,106,0.15)"/>
+        <path d="M9 12l2 2 4-4" stroke="#B7E36A" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>SafeGuard-<span style="color:var(--lime-accent);">AI</span></span>
+    </a>
+    <a href="index.html" class="auth-link" style="text-decoration:none; font-size:0.9rem;">&larr; Back to Landing Page</a>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Register Facility</h1>
+        <p>Establish safety intelligence oversight for your jobsite or industrial plant.</p>
+      </div>
+
+      <div id="auth-alert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+      <form id="signup-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Full Name / EHS Lead</label>
+          <input type="text" id="signup-name" class="form-control" placeholder="e.g. Vikram Malhotra" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Work Email Address</label>
+          <input type="email" id="signup-email" class="form-control" placeholder="name@company.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-password">Create Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="signup-password" class="form-control" placeholder="Minimum 8 characters" required autocomplete="new-password">
+            <button type="button" class="toggle-pass-btn" id="toggle-password" aria-label="Show password">Show</button>
+          </div>
+          <div class="password-hint">Must be 8+ chars, including 1 uppercase letter and 1 number.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-confirm-password">Confirm Password</label>
+          <input type="password" id="signup-confirm-password" class="form-control" placeholder="Re-enter password" required autocomplete="new-password">
+        </div>
+
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="terms-consent" required>
+            <span>
+              I accept the <a href="terms.html" target="_blank" class="auth-link">Terms and Conditions</a> and acknowledge the <a href="privacy-policy.html" target="_blank" class="auth-link">Privacy Policy</a> (Required).
+            </span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="marketing-consent">
+            <span>
+              Receive technical updates regarding AI safety detection enhancements and EHS case studies (Optional).
+            </span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-auth-submit" id="submit-btn">
+          <span>Create Enterprise Account</span>
+        </button>
+      </form>
+
+      <div class="auth-footer-prompt">
+        Already registered? 
+        <a href="login.html" class="auth-link">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <footer style="text-align: center; padding: 20px; font-size: 0.82rem; color: rgba(246, 248, 242, 0.5); border-top: 1px solid rgba(255, 255, 255, 0.05);">
+    &copy; 2026 SafeGuard-AI Technologies. 
+    <a href="privacy-policy.html" class="auth-link" style="color:inherit; margin:0 8px;">Privacy Policy</a> &bull;
+    <a href="terms.html" class="auth-link" style="color:inherit; margin:0 8px;">Terms and Conditions</a>
+  </footer>
+
+  <!-- Supabase CDN (Optional real auth client) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- SafeGuard Auth Config and Core -->
+  <script src="js/auth-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cookie-consent.js"></script>
+
+  <script>
+    (function () {
+      SafeGuardAuth.redirectIfAuthenticated({ redirectTo: 'dashboard.html' });
+
+      const form = document.getElementById('signup-form');
+      const nameInput = document.getElementById('signup-name');
+      const emailInput = document.getElementById('signup-email');
+      const passInput = document.getElementById('signup-password');
+      const confirmInput = document.getElementById('signup-confirm-password');
+      const termsBox = document.getElementById('terms-consent');
+      const marketingBox = document.getElementById('marketing-consent');
+      const submitBtn = document.getElementById('submit-btn');
+      const alertBox = document.getElementById('auth-alert');
+      const togglePassBtn = document.getElementById('toggle-password');
+
+      // Toggle password
+      togglePassBtn.addEventListener('click', function () {
+        const isPass = passInput.getAttribute('type') === 'password';
+        passInput.setAttribute('type', isPass ? 'text' : 'password');
+        confirmInput.setAttribute('type', isPass ? 'text' : 'password');
+        togglePassBtn.textContent = isPass ? 'Hide' : 'Show';
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        alertBox.className = 'auth-alert';
+        alertBox.textContent = '';
+
+        const fullName = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passInput.value;
+        const confirmPassword = confirmInput.value;
+        const termsAccepted = termsBox.checked;
+        const marketingConsent = marketingBox.checked;
+
+        if (!fullName) {
+          alertBox.className = 'auth-alert alert-error';
+          alertBox.textContent = 'Please enter your full name.';
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          alertBox.className = 'auth-alert alert-error';
+          alertBox.textContent = 'Passwords do not match. Please re-enter.';
+          return;
+        }
+
+        if (!termsAccepted) {
+          alertBox.className = 'auth-alert alert-error';
+          alertBox.textContent = 'You must accept the Terms and Conditions and acknowledge the Privacy Policy.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Creating account...</span>';
+
+        try {
+          const res = await SafeGuardAuth.signUp({ fullName, email, password, marketingConsent });
+          alertBox.className = 'auth-alert alert-success';
+          alertBox.textContent = 'Account created successfully! Preparing dashboard workspace...';
+
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 800);
+
+        } catch (err) {
+          alertBox.className = 'auth-alert alert-error';
+          alertBox.textContent = err.message || 'Unable to complete registration. Please check inputs.';
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Create Enterprise Account</span>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

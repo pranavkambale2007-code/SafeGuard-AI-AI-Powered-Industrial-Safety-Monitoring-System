@@ -1,0 +1,29 @@
+# robots.txt for SafeGuard-AI
+# Production URL: https://pranavkambale2007-code.github.io/SafeGuard-AI/
+
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /about.html
+Allow: /contact.html
+Allow: /privacy-policy.html
+Allow: /terms.html
+Allow: /cookie-policy.html
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+
+# Disallow private application dashboard and telemetry routes
+Disallow: /dashboard.html
+Disallow: /monitoring.html
+Disallow: /workers.html
+Disallow: /incidents.html
+Disallow: /analytics.html
+Disallow: /reports.html
+Disallow: /settings.html
+Disallow: /alerts.html
+Disallow: /sensors.html
+Disallow: /backend/
+
+# XML Sitemap
+Sitemap: https://pranavkambale2007-code.github.io/SafeGuard-AI/sitemap.xml

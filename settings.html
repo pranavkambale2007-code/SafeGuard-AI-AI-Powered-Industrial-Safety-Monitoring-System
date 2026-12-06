@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeGuard AI — System Administration & Settings</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo" style="font-size:1.15rem;">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(34, 211, 238, 0.2)" stroke="var(--cyan)"/>
+            <path d="M9 12l2 2 4-4" stroke="var(--cyan)" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>SafeGuard <span class="text-cyan">AI</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="monitoring.html" class="nav-item">
+          <span class="icon">📹</span>
+          <span>Live Monitoring</span>
+        </a>
+        <a href="workers.html" class="nav-item">
+          <span class="icon">👷</span>
+          <span>Workers</span>
+        </a>
+        <a href="alerts.html" class="nav-item">
+          <span class="icon">🔔</span>
+          <span>Alerts</span>
+        </a>
+        <a href="incidents.html" class="nav-item">
+          <span class="icon">🚨</span>
+          <span>Incidents</span>
+        </a>
+        <a href="analytics.html" class="nav-item">
+          <span class="icon">📈</span>
+          <span>Analytics</span>
+        </a>
+        <a href="settings.html" class="nav-item active">
+          <span class="icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">SECURITY PROFILE</div>
+        <div style="font-weight:700; color:var(--text-secondary); margin-bottom:8px;">Role: Safety Officer</div>
+        <button class="btn btn-sm btn-reset" onclick="SafeGuardApp.resetAllWebsite()" style="width:100%; justify-content:center; font-size:0.75rem; padding:5px 8px;" title="Reset all website data to factory baseline">
+          🔄 Reset All Website
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+      <!-- Topbar -->
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="mobile-hamburger" onclick="SafeGuardApp.toggleMobileSidebar()" aria-label="Toggle navigation">☰</button>
+          <div class="facility-badge">
+            <span style="font-size:1.1rem;">🏭</span>
+            <span>Pune Manufacturing Plant</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="sys-status-badge">
+            <span class="dot dot-safe"></span>
+            <span>All Systems Operational</span>
+          </div>
+
+          <!-- Reset All Website -->
+          <button class="btn btn-sm btn-reset" onclick="SafeGuardApp.resetAllWebsite()" title="Reset all website data to factory baseline">
+            🔄 Reset
+          </button>
+
+          <button class="btn btn-outline btn-icon" id="theme-toggle-btn" onclick="SafeGuardApp.toggleTheme()">
+            🌙
+          </button>
+
+          <div class="notification-btn-wrapper" id="notif-wrapper">
+            <button class="btn btn-outline btn-icon" onclick="SafeGuardApp.toggleNotificationDropdown()">
+              🔔
+              <span class="notif-count-badge" id="topbar-notif-count" style="display:none;">0</span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <span>Active Safety Alerts</span>
+                <a href="alerts.html" style="font-size:0.8rem; color:var(--cyan);">View All</a>
+              </div>
+              <div class="notif-list" id="notif-list-items"></div>
+            </div>
+          </div>
+
+          <div class="user-profile-badge">
+            <div class="user-avatar">VM</div>
+            <div>
+              <div style="font-weight:700; font-size:0.85rem; line-height:1.2;">Vikram Malhotra</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary);">Safety Officer</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <div class="page-body">
+
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Admin Configuration & System Settings</h1>
+            <p class="page-subtitle">Manage edge thresholds, automated notification policies, privacy face-blurring, and audit logs.</p>
+          </div>
+
+          <div>
+            <button class="btn btn-reset btn-sm" onclick="SafeGuardApp.resetAllWebsite()" title="Reset entire website to factory baseline">
+              🔄 Reset Entire Website
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+
+          <!-- Left Column: Notification Toggles & Thresholds -->
+          <div style="display:flex; flex-direction:column; gap:24px;">
+
+            <!-- Notification & Dispatch Switches (Requirement 25) -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🔔 Emergency Dispatch & Notification Policies</h3>
+              </div>
+
+              <div class="toggle-group">
+                <!-- Critical SMS Alerts -->
+                <div class="toggle-row">
+                  <div>
+                    <strong style="font-size:0.95rem;">Critical SMS Alerts</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">Instant SMS broadcast to plant marshals when critical gas or falls occur.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-sms" checked onchange="saveSetting('criticalSms', this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <!-- Email Notifications -->
+                <div class="toggle-row">
+                  <div>
+                    <strong style="font-size:0.95rem;">Email Notifications</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">Send shift incident digest and critical PPE violation warnings to EHS managers.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-email" checked onchange="saveSetting('emailNotifications', this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <!-- Mobile Notifications -->
+                <div class="toggle-row">
+                  <div>
+                    <strong style="font-size:0.95rem;">Mobile Push Notifications</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">Push priority dispatches to SafeGuard mobile apps on iOS and Android.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-push" checked onchange="saveSetting('mobilePush', this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <!-- Face Blurring (Privacy Controls) -->
+                <div class="toggle-row">
+                  <div>
+                    <strong style="font-size:0.95rem;">Edge Face Blurring (Privacy Mode)</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">Anonymize worker faces on CCTV feeds in compliance with ISO and GDPR standards.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-face" checked onchange="saveSetting('faceBlurring', this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <!-- Sound Chime -->
+                <div class="toggle-row">
+                  <div>
+                    <strong style="font-size:0.95rem;">Audible Siren / Floor Chime</strong>
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">Play audio alert chime on dashboard when new violation is triggered.</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-chime" checked onchange="saveSetting('soundChime', this.checked)">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sensor Thresholds (Requirement 25) -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">⚠️ IoT Environmental Alert Thresholds</h3>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;">
+                <div class="form-group">
+                  <label class="form-label">Gas Threshold (ppm)</label>
+                  <input type="number" class="form-control" id="input-thresh-gas" value="800" onchange="saveThreshold('thresholdGas', this.value)">
+                  <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">Safe limit &lt; 800 ppm</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Temp Threshold (°C)</label>
+                  <input type="number" class="form-control" id="input-thresh-temp" value="45" onchange="saveThreshold('thresholdTemp', this.value)">
+                  <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">Safe limit &lt; 45.0 °C</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Smoke Limit (ppm)</label>
+                  <input type="number" class="form-control" id="input-thresh-smoke" value="25" onchange="saveThreshold('thresholdSmoke', this.value)">
+                  <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">Safe limit &lt; 25 ppm</div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border-light);">
+                <div class="form-group">
+                  <label class="form-label">Alert Cooldown (sec)</label>
+                  <input type="number" min="5" max="300" class="form-control" id="input-ppe-cooldown" value="30" onchange="saveThreshold('ppeNotificationCooldownSec', Math.max(5, Math.min(300, Number(this.value) || 30)))">
+                  <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">Default: 30s per active incident</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Confirm Observations (frames)</label>
+                  <input type="number" min="3" max="5" class="form-control" id="input-ppe-confirm-frames" value="4" onchange="saveThreshold('ppeConfirmationFrames', Math.max(3, Math.min(5, Number(this.value) || 4)))">
+                  <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">3–5 consecutive frames required</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Auto-Resolve Delay (sec)</label>
+                  <input type="number" min="2" max="60" class="form-control" id="input-ppe-resolve-sec" value="5" onchange="saveThreshold('ppeResolutionDelaySec', Math.max(2, Math.min(60, Number(this.value) || 5)))">
+                  <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:4px;">Continuous compliance to resolve (5s)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System Role & Clearance Management -->
+            <div class="card">
+              <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                  <h3 class="card-title" style="display:flex; align-items:center; gap:8px;">
+                    <span>🔑</span> Role & Security Clearance Registry
+                  </h3>
+                  <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">
+                    Define, customize, and manage operational roles, security clearances, and permissions.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openAddRoleModal()" style="border-color:var(--orange); color:var(--orange); font-weight:700;">
+                  ➕ Add New Role
+                </button>
+              </div>
+
+              <div class="table-responsive" style="margin-top:10px;">
+                <table class="data-table" style="margin:0; width:100%;">
+                  <thead>
+                    <tr>
+                      <th style="padding:10px 14px;">Role Title</th>
+                      <th style="padding:10px 14px;">Clearance Level</th>
+                      <th style="padding:10px 14px;">Responsibilities</th>
+                      <th style="padding:10px 14px; text-align:right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="roles-table-tbody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Audit Logs (Requirement 25 & 36) -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">📋 Chronological Security & Audit Trail</h3>
+              </div>
+
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Action Performed</th>
+                    <th>Operator / Source</th>
+                  </tr>
+                </thead>
+                <tbody id="settings-audit-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Profile & Retention -->
+          <div style="display:flex; flex-direction:column; gap:24px;">
+
+            <!-- Active User Profile & Credential Assignment -->
+            <div class="card" style="text-align:center;">
+              <div class="user-avatar" id="settings-user-avatar" style="width:70px; height:70px; font-size:1.8rem; margin:0 auto 14px;">VM</div>
+              <h3 style="font-size:1.15rem; margin-bottom:4px;" id="settings-user-name-display">Vikram Malhotra</h3>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:14px;">
+                Plant Safety Division • <span class="badge badge-orange" id="settings-user-role-badge">Safety Officer</span>
+              </div>
+
+              <!-- Profile Edit Form -->
+              <div style="text-align:left; background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; margin-bottom:16px;">
+                <div class="form-group" style="margin-bottom:12px;">
+                  <label class="form-label" style="font-size:0.75rem; font-weight:700;">Full Name *</label>
+                  <input type="text" id="settings-user-name-input" class="form-control" placeholder="Enter Full Name" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom:12px;">
+                  <label class="form-label" style="font-size:0.75rem; font-weight:700;">Assigned Operational Role *</label>
+                  <select class="form-control" id="settings-user-role-select">
+                    <!-- Populated dynamically from state.roles -->
+                  </select>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label" style="font-size:0.72rem; font-weight:700;">Badge ID</label>
+                    <input type="text" id="settings-user-badge-input" class="form-control" style="font-size:0.8rem;" placeholder="SO-8821">
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label" style="font-size:0.72rem; font-weight:700;">Email Address</label>
+                    <input type="email" id="settings-user-email-input" class="form-control" style="font-size:0.8rem;" placeholder="user@safeguard.ai">
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:14px;">
+                  <label class="form-label" style="font-size:0.72rem; font-weight:700;">Assigned Department</label>
+                  <input type="text" id="settings-user-dept-input" class="form-control" style="font-size:0.8rem;" placeholder="Environmental Health & Safety">
+                </div>
+
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveUserProfileForm()" style="width:100%; justify-content:center; font-weight:700;">
+                  💾 Save Profile & Role Changes
+                </button>
+              </div>
+
+              <!-- Security Status Meta -->
+              <div style="border-top:1px solid var(--border-light); padding-top:14px; text-align:left; font-size:0.82rem;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                  <span style="color:var(--text-secondary);">Assigned Facility:</span>
+                  <strong>Pune Manufacturing Plant</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                  <span style="color:var(--text-secondary);">Clearance Level:</span>
+                  <span class="badge badge-blue" id="settings-user-clearance-badge">Level 4 (Admin)</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                  <span style="color:var(--text-secondary);">MFA Security:</span>
+                  <span class="text-success">✓ Hardware Token Verified</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Retention Policy -->
+            <div class="card">
+              <div class="card-header">
+                <h4 style="font-size:1rem;">🗄️ CCTV Data Retention</h4>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Auto-Purge Lifecycle</label>
+                <select class="form-control" id="select-retention" onchange="saveSetting('dataRetentionDays', this.value)">
+                  <option value="30">30 Days (Rolling Buffer)</option>
+                  <option value="90" selected>90 Days (Enterprise Standard)</option>
+                  <option value="365">365 Days (Regulatory Archive)</option>
+                </select>
+              </div>
+              <p style="font-size:0.75rem; color:var(--text-secondary); line-height:1.5;">
+                Video streams older than the configured threshold are permanently and cryptographically shredded in compliance with national privacy guidelines.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Role Modal Container -->
+        <div id="settings-role-modal-container"></div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/auth-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cookie-consent.js"></script>
+  <script>
+    if (window.SafeGuardAuth) {
+      SafeGuardAuth.requireAuth();
+    }
+  </script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSettingsUI();
+
+      // Listen for reactive state updates
+      window.addEventListener("safeguard_state_changed", () => {
+        loadSettingsUI();
+      });
+    });
+
+    function loadSettingsUI() {
+      const state = SafeGuardState.getState();
+      const s = state.settings;
+
+      const smsEl = document.getElementById("toggle-sms");
+      const emailEl = document.getElementById("toggle-email");
+      const pushEl = document.getElementById("toggle-push");
+      const faceEl = document.getElementById("toggle-face");
+      const chimeEl = document.getElementById("toggle-chime");
+      if (smsEl) smsEl.checked = !!s.criticalSms;
+      if (emailEl) emailEl.checked = !!s.emailNotifications;
+      if (pushEl) pushEl.checked = !!s.mobilePush;
+      if (faceEl) faceEl.checked = !!s.faceBlurring;
+      if (chimeEl) chimeEl.checked = !!s.soundChime;
+
+      const gasEl = document.getElementById("input-thresh-gas");
+      const tempEl = document.getElementById("input-thresh-temp");
+      const smokeEl = document.getElementById("input-thresh-smoke");
+      if (gasEl) gasEl.value = s.thresholdGas || 800;
+      if (tempEl) tempEl.value = s.thresholdTemp || 45;
+      if (smokeEl) smokeEl.value = s.thresholdSmoke || 25;
+
+      const cooldownEl = document.getElementById("input-ppe-cooldown");
+      const confirmEl = document.getElementById("input-ppe-confirm-frames");
+      const resolveEl = document.getElementById("input-ppe-resolve-sec");
+      if (cooldownEl) cooldownEl.value = s.ppeNotificationCooldownSec || 30;
+      if (confirmEl) confirmEl.value = s.ppeConfirmationFrames || 4;
+      if (resolveEl) resolveEl.value = s.ppeResolutionDelaySec || 5;
+
+      // Populate User Profile UI
+      renderUserProfileUI();
+
+      // Populate Roles Table
+      renderRolesTable();
+
+      // Populate Audit Logs
+      renderAuditLogs();
+    }
+
+    function renderUserProfileUI() {
+      const state = SafeGuardState.getState();
+      const user = state.user || {
+        name: "Vikram Malhotra",
+        role: "Safety Officer",
+        badge: "SO-8821",
+        email: "v.malhotra@safeguard.ai",
+        department: "Environmental Health & Safety"
+      };
+
+      const nameInput = document.getElementById("settings-user-name-input");
+      const nameDisplay = document.getElementById("settings-user-name-display");
+      const roleBadge = document.getElementById("settings-user-role-badge");
+      const roleSelect = document.getElementById("settings-user-role-select");
+      const emailInput = document.getElementById("settings-user-email-input");
+      const badgeInput = document.getElementById("settings-user-badge-input");
+      const deptInput = document.getElementById("settings-user-dept-input");
+      const avatarEl = document.getElementById("settings-user-avatar");
+      const clearanceBadge = document.getElementById("settings-user-clearance-badge");
+
+      if (nameInput) nameInput.value = user.name || "";
+      if (nameDisplay) nameDisplay.textContent = user.name || "Vikram Malhotra";
+      if (roleBadge) roleBadge.textContent = user.role || "Safety Officer";
+      if (emailInput) emailInput.value = user.email || "v.malhotra@safeguard.ai";
+      if (badgeInput) badgeInput.value = user.badge || "SO-8821";
+      if (deptInput) deptInput.value = user.department || "Environmental Health & Safety";
+
+      if (avatarEl) {
+        const parts = (user.name || "VM").trim().split(/\s+/).filter(Boolean);
+        avatarEl.textContent = parts.map(p => p[0]).slice(0, 2).join("").toUpperCase() || "VM";
+      }
+
+      if (roleSelect) {
+        const roles = (state.roles && state.roles.length > 0) ? state.roles : SafeGuardState.getDefaults().roles;
+        roleSelect.innerHTML = roles.map(r => `
+          <option value="${r.title}" ${r.title.toLowerCase() === (user.role || '').toLowerCase() ? 'selected' : ''}>
+            ${r.title} (${r.clearance.split(' ')[0]})
+          </option>
+        `).join("");
+      }
+
+      if (clearanceBadge) {
+        const roles = state.roles || SafeGuardState.getDefaults().roles;
+        const activeRole = roles.find(r => r.title.toLowerCase() === (user.role || '').toLowerCase());
+        clearanceBadge.textContent = activeRole ? activeRole.clearance : "Level 4 (Admin)";
+      }
+    }
+
+    function saveUserProfileForm() {
+      const name = document.getElementById("settings-user-name-input").value.trim();
+      const role = document.getElementById("settings-user-role-select").value;
+      const email = document.getElementById("settings-user-email-input").value.trim();
+      const badge = document.getElementById("settings-user-badge-input").value.trim();
+      const department = document.getElementById("settings-user-dept-input").value.trim();
+
+      if (!name) {
+        SafeGuardApp.showToast("Validation Error", "Full Name cannot be empty.", "warning");
+        return;
+      }
+
+      SafeGuardState.updateUserProfile({
+        name,
+        role,
+        email,
+        badge,
+        department
+      });
+
+      SafeGuardApp.renderTopBarState();
+      renderUserProfileUI();
+      renderRolesTable();
+      renderAuditLogs();
+
+      SafeGuardApp.showToast(
+        "Profile Saved",
+        `Name and role updated to ${name} (${role}).`,
+        "success"
+      );
+    }
+
+    function renderRolesTable() {
+      const state = SafeGuardState.getState();
+      const roles = (state.roles && state.roles.length > 0) ? state.roles : SafeGuardState.getDefaults().roles;
+      const tbody = document.getElementById("roles-table-tbody");
+      if (!tbody) return;
+
+      const activeUserRole = (state.user?.role || "").toLowerCase();
+
+      tbody.innerHTML = roles.map(r => {
+        const isCurrentRole = r.title.toLowerCase() === activeUserRole;
+        return `
+          <tr>
+            <td style="padding:12px 14px;">
+              <div style="font-weight:700; color:var(--text-primary); font-size:0.9rem;">
+                ${r.title}
+                ${isCurrentRole ? '<span class="badge badge-orange" style="font-size:0.68rem; margin-left:6px;">Current Role</span>' : ''}
+              </div>
+            </td>
+            <td style="padding:12px 14px;">
+              <span class="badge badge-blue" style="font-size:0.75rem;">${r.clearance}</span>
+            </td>
+            <td style="padding:12px 14px; font-size:0.8rem; color:var(--text-secondary); max-width:260px;">
+              ${r.description || 'System credentials.'}
+            </td>
+            <td style="padding:12px 14px; text-align:right;">
+              <div style="display:flex; gap:6px; justify-content:flex-end;">
+                <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem; padding:4px 8px; color:var(--orange); border-color:rgba(249,115,22,0.4);" 
+                        onclick="openEditRoleModal('${r.id}')" title="Edit Role Title & Permissions">
+                  ✏️ Edit
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem; padding:4px 8px; color:var(--danger); border-color:rgba(239,68,68,0.4);" 
+                        onclick="deleteRole('${r.id}')" title="Remove Role from Registry"
+                        ${isCurrentRole ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''}>
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openAddRoleModal() {
+      let container = document.getElementById("settings-role-modal-container");
+      if (!container) {
+        container = document.createElement("div");
+        container.id = "settings-role-modal-container";
+        document.body.appendChild(container);
+      }
+
+      container.innerHTML = `
+        <div class="modal-backdrop show" onclick="if(event.target===this) closeRoleModal()">
+          <div class="modal-box" style="max-width:480px; border-color:var(--orange);">
+            <div class="modal-header" style="background:var(--bg-secondary);">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:1.2rem;">🔑</span>
+                <h3 class="modal-title" style="font-size:1.1rem; margin:0;">Add System Operational Role</h3>
+              </div>
+              <button class="modal-close-btn" onclick="closeRoleModal()">&times;</button>
+            </div>
+            <form onsubmit="event.preventDefault(); submitAddRole();">
+              <div class="modal-body" style="display:flex; flex-direction:column; gap:14px; padding:20px 24px;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label" style="font-size:0.75rem; font-weight:700;">Role Title *</label>
+                  <input type="text" id="add-role-title" class="form-control" placeholder="e.g. Hazardous Materials Specialist" required>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label" style="font-size:0.75rem; font-weight:700;">Security Clearance Level *</label>
+                  <select id="add-role-clearance" class="form-control">
+                    <option value="Level 5 (Executive)">Level 5 (Executive Clearance)</option>
+                    <option value="Level 4 (Admin)" selected>Level 4 (Administrator)</option>
+                    <option value="Level 3 (Operational)">Level 3 (Operational Supervisor)</option>
+                    <option value="Level 2 (Response)">Level 2 (First Responder)</option>
+                    <option value="Level 1 (Field Access)">Level 1 (Field Technician / Worker)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label" style="font-size:0.75rem; font-weight:700;">Functional Responsibilities & Scope</label>
+                  <textarea id="add-role-desc" class="form-control" rows="3" placeholder="Describe operational oversight, compliance inspection authority, and sensor access..."></textarea>
+                </div>
+              </div>
+              <div class="modal-footer" style="padding:14px 24px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeRoleModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm" style="font-weight:700;">➕ Register Role</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitAddRole() {
+      const title = document.getElementById("add-role-title").value.trim();
+      const clearance = document.getElementById("add-role-clearance").value;
+      const description = document.getElementById("add-role-desc").value.trim();
+
+      if (!title) {
+        alert("Please enter a Role Title.");
+        return;
+      }
+
+      SafeGuardState.addRole({
+        title,
+        clearance,
+        description: description || "Operational plant credentials."
+      });
+
+      closeRoleModal();
+      renderRolesTable();
+      renderUserProfileUI();
+      renderAuditLogs();
+
+      SafeGuardApp.showToast("Role Registered", `New operational role "${title}" added to system registry.`, "success");
+    }
+
+    function openEditRoleModal(roleId) {
+      const state = SafeGuardState.getState();
+      const role = (state.roles || []).find(r => r.id === roleId);
+      if (!role) return;
+
+      let container = document.getElementById("settings-role-modal-container");
+      if (!container) {
+        container = document.createElement("div");
+        container.id = "settings-role-modal-container";
+        document.body.appendChild(container);
+      }
+
+      container.innerHTML = `
+        <div class="modal-backdrop show" onclick="if(event.target===this) closeRoleModal()">
+          <div class="modal-box" style="max-width:480px; border-color:var(--orange);">
+            <div class="modal-header" style="background:var(--bg-secondary);">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:1.2rem;">✏️</span>
+                <h3 class="modal-title" style="font-size:1.1rem; margin:0;">Edit Role: ${role.title}</h3>
+              </div>
+              <button class="modal-close-btn" onclick="closeRoleModal()">&times;</button>
+            </div>
+            <form onsubmit="event.preventDefault(); submitEditRole('${role.id}');">
+              <div class="modal-body" style="display:flex; flex-direction:column; gap:14px; padding:20px 24px;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label" style="font-size:0.75rem; font-weight:700;">Role Title *</label>
+                  <input type="text" id="edit-role-title" class="form-control" value="${role.title}" required>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label" style="font-size:0.75rem; font-weight:700;">Security Clearance Level</label>
+                  <select id="edit-role-clearance" class="form-control">
+                    <option value="Level 5 (Executive)" ${role.clearance.includes('5') ? 'selected' : ''}>Level 5 (Executive Clearance)</option>
+                    <option value="Level 4 (Admin)" ${role.clearance.includes('4') ? 'selected' : ''}>Level 4 (Administrator)</option>
+                    <option value="Level 3 (Operational)" ${role.clearance.includes('3') ? 'selected' : ''}>Level 3 (Operational Supervisor)</option>
+                    <option value="Level 2 (Response)" ${role.clearance.includes('2') ? 'selected' : ''}>Level 2 (First Responder)</option>
+                    <option value="Level 1 (Field Access)" ${role.clearance.includes('1') ? 'selected' : ''}>Level 1 (Field Technician / Worker)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label" style="font-size:0.75rem; font-weight:700;">Functional Responsibilities & Scope</label>
+                  <textarea id="edit-role-desc" class="form-control" rows="3">${role.description || ''}</textarea>
+                </div>
+              </div>
+              <div class="modal-footer" style="padding:14px 24px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeRoleModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm" style="font-weight:700;">💾 Save Role Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitEditRole(roleId) {
+      const title = document.getElementById("edit-role-title").value.trim();
+      const clearance = document.getElementById("edit-role-clearance").value;
+      const description = document.getElementById("edit-role-desc").value.trim();
+
+      if (!title) {
+        alert("Please enter a Role Title.");
+        return;
+      }
+
+      SafeGuardState.updateRole(roleId, {
+        title,
+        clearance,
+        description
+      });
+
+      closeRoleModal();
+      renderRolesTable();
+      renderUserProfileUI();
+      SafeGuardApp.renderTopBarState();
+      renderAuditLogs();
+
+      SafeGuardApp.showToast("Role Updated", `Role updated to "${title}".`, "success");
+    }
+
+    function deleteRole(roleId) {
+      const state = SafeGuardState.getState();
+      const role = (state.roles || []).find(r => r.id === roleId);
+      if (!role) return;
+
+      if ((state.user?.role || "").toLowerCase() === role.title.toLowerCase()) {
+        SafeGuardApp.showToast("Action Prevented", "Cannot remove your own active operational role. Switch roles first.", "warning");
+        return;
+      }
+
+      if ((state.roles || []).length <= 1) {
+        SafeGuardApp.showToast("Action Prevented", "System must retain at least one operational role.", "warning");
+        return;
+      }
+
+      if (!confirm(`Are you sure you want to remove role "${role.title}" from the registry?`)) {
+        return;
+      }
+
+      SafeGuardState.removeRole(roleId);
+      renderRolesTable();
+      renderUserProfileUI();
+      renderAuditLogs();
+
+      SafeGuardApp.showToast("Role Removed", `Role "${role.title}" deleted from registry.`, "info");
+    }
+
+    function closeRoleModal() {
+      const container = document.getElementById("settings-role-modal-container");
+      if (container) {
+        container.innerHTML = "";
+      }
+    }
+
+    function renderAuditLogs() {
+      const state = SafeGuardState.getState();
+      const tbody = document.getElementById("settings-audit-tbody");
+      if (tbody) {
+        tbody.innerHTML = (state.auditLogs || []).map(log => `
+          <tr>
+            <td style="color:var(--text-secondary); font-size:0.8rem;">${log.time}</td>
+            <td style="font-weight:600; font-size:0.85rem;">${log.action}</td>
+            <td class="mono" style="color:var(--cyan); font-size:0.8rem;">${log.user}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function saveSetting(key, val) {
+      SafeGuardState.update(state => {
+        state.settings[key] = val;
+        state.auditLogs.unshift({
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          action: `Setting ${key} modified to: ${val}`,
+          user: state.user?.name || "System Admin"
+        });
+        return state;
+      });
+      SafeGuardApp.showToast("Settings Updated", `Configuration parameter "${key}" saved.`, "success");
+    }
+
+    function saveThreshold(key, val) {
+      saveSetting(key, Number(val));
+    }
+  </script>
+</body>
+</html>

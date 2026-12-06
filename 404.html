@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | SafeGuard-AI</title>
+  <meta name="robots" content="noindex, follow">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --forest-green: #12372A;
+      --emerald: #16A36A;
+      --lime-accent: #B7E36A;
+      --ivory: #F6F8F2;
+      --near-black: #101713;
+    }
+    body {
+      background-color: var(--near-black);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .notfound-container {
+      max-width: 640px;
+      margin: 100px auto 40px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .notfound-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 5rem;
+      font-weight: 800;
+      color: var(--lime-accent);
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .notfound-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+    .notfound-desc {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: rgba(246, 248, 242, 0.75);
+      margin-bottom: 32px;
+    }
+    .notfound-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-notfound-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-notfound-primary:hover {
+      background: #128255;
+    }
+    .btn-notfound-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ivory);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-notfound-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .simple-footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+      color: rgba(246, 248, 242, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <header style="padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08);">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; font-weight: 700; font-size: 1.15rem;">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(183,227,106,0.15)"/>
+        <path d="M9 12l2 2 4-4" stroke="#B7E36A" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>SafeGuard-<span style="color:var(--lime-accent);">AI</span></span>
+    </a>
+    <a href="index.html" style="color: rgba(246,248,242,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500;">&larr; Back to Landing Page</a>
+  </header>
+
+  <main class="notfound-container">
+    <div class="notfound-code">404</div>
+    <h1 class="notfound-title">Resource or Zone Not Located</h1>
+    <p class="notfound-desc">
+      The safety route or document you requested does not exist or may have been relocated. Verify the target address or return to the active monitoring operations.
+    </p>
+    <div class="notfound-actions">
+      <a href="index.html" class="btn-notfound-primary">
+        <span>Return to Home</span>
+      </a>
+      <a href="dashboard.html" class="btn-notfound-secondary">
+        <span>Launch Dashboard</span>
+      </a>
+      <a href="contact.html" class="btn-notfound-secondary">
+        <span>Contact Support</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="simple-footer">
+    &copy; 2026 SafeGuard-AI Technologies. Operational Safety Monitoring.
+  </footer>
+
+</body>
+</html>
